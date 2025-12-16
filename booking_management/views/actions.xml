@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_booking_management" model="ir.actions.act_window">
+        <field name="name">🗓️Réservations</field>
+        <field name="res_model">booking_management.booking</field>
+        <field name="view_mode">kanban,list,form,calendar</field>
+        <field name="context">{'search_default_confirmed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre première réservation
+            </p>
+            <p>
+                Gérez toutes les réservations de vos espaces de coworking.
+            </p>
+        </field>
+    </record>
+</odoo>

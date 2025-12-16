@@ -1,0 +1,26 @@
+id,name,code,space_type,capacity,price_per_hour,description,floor,amenities,is_available
+space_1,Bureau Privé Alpha,BP-ALPHA,office,4,35,Bureau privé moderne avec vue panoramique - Équipé wifi haut débit et climatisation,2,Wifi|Climatisation|Tableau blanc|Imprimante,True
+space_2,Bureau Privé Beta,BP-BETA,office,6,45,Grand bureau privé avec espace réunion intégré - Mobilier premium,2,Wifi|Climatisation|Écran TV|Mobilier Premium,True
+space_3,Bureau Privé Gamma,BP-GAMMA,office,2,25,Bureau compact idéal freelance - Calme et lumineux,1,Wifi|Climatisation|Bureau ergonomique,True
+space_4,Bureau Privé Delta,BP-DELTA,office,8,60,Suite exécutive avec espace lounge - Accès VIP,3,Wifi|Climatisation|Lounge|Machine à café|TV,True
+space_5,Salle de Réunion Mercury,SR-MERCURY,meeting,8,50,Salle équipée vidéoprojecteur HD et système audio,1,Vidéoprojecteur|Wifi|Tableau blanc|Café,True
+space_6,Salle de Réunion Venus,SR-VENUS,meeting,12,70,Grande salle avec équipement visioconférence professionnel,2,Visioconférence|Wifi|Tableau interactif|Café,True
+space_7,Salle de Réunion Mars,SR-MARS,meeting,6,40,Salle intime pour réunions d'équipe - Design moderne,1,Wifi|Écran TV|Tableau blanc|Café,True
+space_8,Salle de Réunion Jupiter,SR-JUPITER,meeting,15,85,Salle premium avec système présentation avancé,3,Visioconférence HD|Wifi|Sonorisation|Café|Water,True
+space_9,Open Space Nord,OS-NORD,open,25,12,Espace ouvert avec postes de travail flexibles - Ambiance dynamique,1,Wifi|Casiers|Imprimante|Cuisine,True
+space_10,Open Space Sud,OS-SUD,open,20,12,Zone calme avec postes ergonomiques - Lumière naturelle,1,Wifi|Casiers|Imprimante|Cuisine,True
+space_11,Open Space Est,OS-EST,open,30,15,Grand espace collaboratif - Zone informelle incluse,2,Wifi|Casiers|Imprimante|Cuisine|Lounge,True
+space_12,Open Space Ouest,OS-OUEST,open,15,10,Espace cosy pour concentration - Accès terrasse,2,Wifi|Casiers|Terrasse|Cuisine,True
+space_13,Salle de Conférence Atlas,SC-ATLAS,meeting,50,120,Auditorium avec équipement événementiel complet,3,Sonorisation|Vidéo|Wifi|Scène|Projecteur,True
+space_14,Salle de Conférence Olympus,SC-OLYMPUS,meeting,80,180,Grande salle polyvalente pour événements corporate,3,Sonorisation pro|Vidéo HD|Wifi|Scène|Éclairage,True
+space_15,Studio Créatif A,ST-CREATIF-A,office,10,55,Espace modulable pour équipes créatives - Tables mobiles,2,Wifi|Tables mobiles|Mur créatif|Matériel présentation,True
+space_16,Studio Créatif B,ST-CREATIF-B,office,8,50,Atelier créatif avec zone brainstorming,2,Wifi|Tableau créatif|Mobilier modulable|Projecteur,True
+space_17,Cabine Téléphone 1,CAB-TEL-1,phone_booth,1,8,Cabine isolée pour appels confidentiels,1,Wifi|Prise électrique|Éclairage,True
+space_18,Cabine Téléphone 2,CAB-TEL-2,phone_booth,1,8,Espace privatif pour visioconférences individuelles,2,Wifi|Prise électrique|Éclairage|Écran,True
+space_19,Salle Formation Alpha,SF-ALPHA,meeting,20,80,Salle équipée pour formations et workshops,2,Vidéoprojecteur|Wifi|Tables modulables|Tableau,True
+space_20,Salle Formation Beta,SF-BETA,meeting,25,90,Grande salle formation avec équipement audiovisuel complet,3,Vidéoprojecteur|Wifi|Sonorisation|Tables modulables,True
+space_21,Bureau Privé Omega,BP-OMEGA,office,5,40,Bureau standing avec services premium inclus,3,Wifi|Climatisation|Service café|Mobilier luxe,True
+space_22,Salle Brainstorming,SR-BRAINSTORM,meeting,10,60,Espace créatif pour sessions de travail collaboratif,2,Tableaux muraux|Wifi|Post-it|Marqueurs|Café,True
+space_23,Terrasse Rooftop,TR-ROOFTOP,open,40,100,Espace extérieur avec vue panoramique - Événements,4,Wifi|Mobilier extérieur|Bar|Barbecue,True
+space_24,Espace Lounge Premium,EL-PREMIUM,open,20,45,Zone détente avec fauteuils confort et café,1,Wifi|Fauteuils|Machine café|Magazines,True
+space_25,Bureau Startup Pack,BP-STARTUP,office,4,30,Pack idéal jeune entreprise - Tout inclus,1,Wifi|Mobilier|Imprimante|Casier|Café,True

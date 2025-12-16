@@ -1,0 +1,31 @@
+id,name,type,list_price,standard_price,description
+prod_1,Abonnement Desk Flexible,service,450,240,Accès illimité Open Space - Wifi - Casier - Café
+prod_2,Abonnement Bureau Privé,service,1350,750,Bureau privé 2-4 personnes - Accès 24/7 - Nom sur porte
+prod_3,Abonnement Bureau Équipe,service,2550,1500,Bureau équipe 5-8 personnes - 10h réunion offertes
+prod_4,Abonnement Premium,service,3600,2100,Suite 10 personnes - Domiciliation - 20h réunion
+prod_5,Pack 10 Heures,service,360,180,10h accès espaces - 36 TND/h - Valable 3 mois
+prod_6,Pack 20 Heures,service,660,330,20h accès espaces - 33 TND/h - 1h réunion offerte
+prod_7,Pack 50 Heures,service,1500,750,50h accès espaces - 30 TND/h - 3h réunion offertes
+prod_8,Pack 100 Heures,service,2700,1350,100h accès espaces - 27 TND/h - 10h réunion - Priorité
+prod_9,Domiciliation Entreprise,service,240,120,Adresse professionnelle - Gestion courrier - Notification
+prod_10,Location Salle Réunion,service,120,60,Salle 6-12 pers - Équipement audiovisuel - Café inclus
+prod_11,Salle Conférence Journée,service,1800,900,Salle 50 pers - Équipement HD - Pause café - Support technique
+prod_12,Location Casier,service,75,30,Casier sécurisé mensuel - Accès 24/7 - 30x40x50cm
+prod_13,Forfait Impression 100 Pages,service,45,15,100 pages N&B ou couleur - A4/A3 - Recto/Verso
+prod_14,Pack Meeting 5h,service,550,275,5h salle de réunion - Équipement complet - Café
+prod_15,Pack Meeting 10h,service,1000,500,10h salle de réunion - Équipement complet - Café et snacks
+prod_16,Service Secrétariat 5h,service,300,150,5h assistance secrétariat - Gestion appels - Agenda
+prod_17,Service Secrétariat 10h,service,550,275,10h assistance secrétariat - Gestion complète
+prod_18,Abonnement Day Pass,service,50,25,Accès journée complète - Open Space - Wifi - Café
+prod_19,Pack Week Pass,service,220,110,Accès semaine complète - Open Space - Wifi - Café
+prod_20,Location Bureau Journée,service,180,90,Bureau privé pour la journée - 2-4 personnes
+prod_21,Location Studio Créatif Heure,service,55,28,Studio avec matériel créatif - Tables modulables
+prod_22,Pack Événement Basic,service,2500,1250,Salle conférence 4h - 50 pers - Équipement basic
+prod_23,Pack Événement Premium,service,4500,2250,Salle conférence 8h - 80 pers - Équipement complet - Catering
+prod_24,Service Domiciliation Plus,service,400,200,Domiciliation + 5h secrétariat + Salle réunion 2h/mois
+prod_25,Forfait Impression 500 Pages,service,180,90,500 pages N&B ou couleur - A4/A3 - Reliure incluse
+prod_26,Location Cabine Téléphone,service,15,8,Cabine privée par heure - Appels confidentiels
+prod_27,Pack Formation Journée,service,1200,600,Salle formation 20 pers - Équipement complet - Pause café
+prod_28,Abonnement Étudiant,service,200,100,Accès Open Space étudiant - Horaires limités
+prod_29,Pack Night Worker,service,800,400,20h accès nocturne 18h-8h - Open Space
+prod_30,Service Parking Mois,service,150,75,Place parking mensuelle - Accès sécurisé

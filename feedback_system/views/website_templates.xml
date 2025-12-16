@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template: Formulaire de Feedback Public -->
+    <template id="feedback_form_template" name="Formulaire d'Avis Client">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="s_cover o_cc o_cc5 pt96 pb96" style="background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 text-center">
+                                <h1 class="display-3" style="color: white; font-weight: 300;">
+                                    <span style="font-size: 60px;">⭐</span><br/>
+                                    Votre Avis Compte !
+                                </h1>
+                                <p class="lead" style="color: rgba(255,255,255,0.9); font-size: 20px;">
+                                    Aidez-nous à améliorer nos espaces de coworking
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-8 offset-lg-2">
+                                <div class="card shadow-lg" style="border: none; border-radius: 15px;">
+                                    <div class="card-body p-5">
+                                        <form action="/feedback/submit/confirm" method="POST" class="o_feedback_form">
+                                            
+                                            <!-- Informations Client -->
+                                            <div class="mb-4">
+                                                <h3 class="mb-3" style="color: #2C3E50;">
+                                                    <i class="fa fa-user-circle text-primary"></i> Vos Informations
+                                                </h3>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="form-label fw-bold">Nom Complet *</label>
+                                                        <input type="text" name="partner_name" class="form-control form-control-lg" required="required" placeholder="Votre nom"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="form-label fw-bold">Email *</label>
+                                                        <input type="email" name="partner_email" class="form-control form-control-lg" required="required" placeholder="votre@email.com"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <hr class="my-4"/>
+
+                                            <!-- Espace -->
+                                            <div class="mb-4">
+                                                <h3 class="mb-3" style="color: #2C3E50;">
+                                                    <i class="fa fa-building text-info"></i> Espace Visité
+                                                </h3>
+                                                <label class="form-label fw-bold">Sélectionnez l'espace *</label>
+                                                <select name="space_id" class="form-select form-select-lg" required="required">
+                                                    <option value="">-- Choisir un espace --</option>
+                                                    <t t-foreach="spaces" t-as="space">
+                                                        <option t-att-value="space.id">
+                                                            <t t-esc="space.name"/> (<t t-esc="dict(space._fields['space_type'].selection).get(space.space_type)"/>)
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+
+                                            <hr class="my-4"/>
+
+                                            <!-- Notes -->
+                                            <div class="mb-4">
+                                                <h3 class="mb-3" style="color: #2C3E50;">
+                                                    <i class="fa fa-star text-warning"></i> Votre Évaluation
+                                                </h3>
+                                                
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-bold">Note Globale * (1-5)</label>
+                                                    <div class="d-flex gap-2">
+                                                        <t t-foreach="[1,2,3,4,5]" t-as="rating">
+                                                            <label class="btn btn-outline-warning btn-lg flex-fill" style="cursor: pointer;">
+                                                                <input type="radio" name="rating_overall" t-att-value="rating" required="required" class="d-none"/>
+                                                                <t t-esc="rating"/> ⭐
+                                                            </label>
+                                                        </t>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="form-label">Confort (1-5)</label>
+                                                        <input type="number" name="rating_comfort" class="form-control" min="1" max="5" placeholder="Note"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="form-label">Propreté (1-5)</label>
+                                                        <input type="number" name="rating_cleanliness" class="form-control" min="1" max="5" placeholder="Note"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="form-label">Équipements (1-5)</label>
+                                                        <input type="number" name="rating_equipment" class="form-control" min="1" max="5" placeholder="Note"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="form-label">Calme (1-5)</label>
+                                                        <input type="number" name="rating_noise" class="form-control" min="1" max="5" placeholder="Note"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label class="form-label">Connectivité (1-5)</label>
+                                                        <input type="number" name="rating_connectivity" class="form-control" min="1" max="5" placeholder="Note"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <hr class="my-4"/>
+
+                                            <!-- Commentaires -->
+                                            <div class="mb-4">
+                                                <h3 class="mb-3" style="color: #2C3E50;">
+                                                    <i class="fa fa-comments text-success"></i> Vos Commentaires
+                                                </h3>
+                                                
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-bold">Commentaire Global</label>
+                                                    <textarea name="comment" class="form-control" rows="3" placeholder="Partagez votre expérience..."></textarea>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Points Positifs 👍</label>
+                                                    <textarea name="positive_points" class="form-control" rows="2" placeholder="Ce que vous avez apprécié..."></textarea>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Points à Améliorer 💡</label>
+                                                    <textarea name="negative_points" class="form-control" rows="2" placeholder="Ce qui pourrait être amélioré..."></textarea>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Suggestions</label>
+                                                    <textarea name="suggestions" class="form-control" rows="2" placeholder="Vos idées d'amélioration..."></textarea>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-center mt-5">
+                                                <button type="submit" class="btn btn-primary btn-lg px-5 py-3" style="border-radius: 50px; font-size: 18px;">
+                                                    <i class="fa fa-paper-plane"></i> Envoyer mon Avis
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Template: Page de Remerciement -->
+    <template id="feedback_thanks_template" name="Merci pour votre Avis">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt96 pb96 text-center">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 offset-lg-3">
+                                <div style="font-size: 100px; color: #27AE60;">✓</div>
+                                <h1 class="display-4 mt-4 mb-4" style="color: #2C3E50;">Merci <t t-esc="partner_name"/> !</h1>
+                                <p class="lead mb-4" style="color: #7F8C8D;">
+                                    Votre avis a été enregistré avec succès. Il sera examiné par notre équipe avant publication.
+                                </p>
+                                <div class="alert alert-info d-inline-block" role="alert" style="border-radius: 10px;">
+                                    <i class="fa fa-info-circle"></i> Nous prenons tous les avis au sérieux pour améliorer constamment nos services.
+                                </div>
+                                <div class="mt-5">
+                                    <a href="/feedback/submit" class="btn btn-outline-primary btn-lg me-3">
+                                        <i class="fa fa-plus"></i> Donner un autre avis
+                                    </a>
+                                    <a href="/feedback/list" class="btn btn-outline-secondary btn-lg">
+                                        <i class="fa fa-list"></i> Voir les avis publiés
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Template: Page d'Erreur -->
+    <template id="feedback_error_template" name="Erreur Feedback">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt96 pb96 text-center">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 offset-lg-3">
+                                <div style="font-size: 100px; color: #E74C3C;">✗</div>
+                                <h1 class="display-4 mt-4 mb-4" style="color: #2C3E50;">Erreur</h1>
+                                <p class="lead mb-4" style="color: #7F8C8D;">
+                                    Une erreur s'est produite lors de l'enregistrement de votre avis.
+                                </p>
+                                <div class="alert alert-danger" role="alert">
+                                    <t t-esc="error_message"/>
+                                </div>
+                                <div class="mt-5">
+                                    <a href="/feedback/submit" class="btn btn-primary btn-lg">
+                                        <i class="fa fa-refresh"></i> Réessayer
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Template: Liste Publique des Feedbacks -->
+    <template id="feedback_list_template" name="Avis Clients">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="s_cover pt64 pb64" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 text-center">
+                                <h1 class="display-3" style="color: #2C3E50; font-weight: 300;">
+                                    <span style="font-size: 60px;">💬</span><br/>
+                                    Avis de nos Clients
+                                </h1>
+                                <p class="lead" style="color: #34495E;">
+                                    Découvrez ce que nos clients pensent de nos espaces
+                                </p>
+                                <a href="/feedback/submit" class="btn btn-primary btn-lg mt-3">
+                                    <i class="fa fa-star"></i> Donner mon avis
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <div class="row">
+                            <t t-if="not feedbacks">
+                                <div class="col-lg-12 text-center">
+                                    <p class="lead text-muted">Aucun avis publié pour le moment. Soyez le premier !</p>
+                                </div>
+                            </t>
+                            <t t-foreach="feedbacks" t-as="feedback">
+                                <div class="col-lg-6 mb-4">
+                                    <div class="card h-100 shadow-sm" style="border-radius: 12px; border: 1px solid #e8e8e8;">
+                                        <div class="card-body p-4">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="card-title mb-1" style="color: #2C3E50;">
+                                                        <t t-esc="feedback.partner_id.name"/>
+                                                    </h5>
+                                                    <small class="text-muted">
+                                                        <i class="fa fa-calendar"></i>
+                                                        <t t-esc="feedback.create_date.strftime('%d/%m/%Y')"/>
+                                                    </small>
+                                                </div>
+                                                <div class="text-end">
+                                                    <div class="badge bg-warning text-dark fs-6 px-3 py-2" style="border-radius: 20px;">
+                                                        ⭐ <t t-esc="feedback.rating_overall"/>/5
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <span class="badge bg-info text-white">
+                                                    <i class="fa fa-building"></i>
+                                                    <t t-esc="feedback.space_id.name"/>
+                                                </span>
+                                            </div>
+
+                                            <t t-if="feedback.comment">
+                                                <p class="card-text mb-3" style="color: #555;">
+                                                    <t t-esc="feedback.comment"/>
+                                                </p>
+                                            </t>
+
+                                            <t t-if="feedback.positive_points">
+                                                <div class="alert alert-success py-2 mb-2" style="border-radius: 8px;">
+                                                    <small><strong>👍 Points positifs:</strong> <t t-esc="feedback.positive_points"/></small>
+                                                </div>
+                                            </t>
+
+                                            <t t-if="feedback.response">
+                                                <div class="alert alert-light mt-3" style="border-left: 3px solid #3498DB; border-radius: 8px;">
+                                                    <small class="text-muted"><strong>Réponse de l'équipe:</strong></small><br/>
+                                                    <small><t t-esc="feedback.response"/></small>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,16 @@
+id,partner_id,date_order,state,notes,payment_term_id,currency_id
+po_1,supplier_1,2025-11-15,purchase,Commande pour aménagement nouvel espace,30 Days,TND
+po_2,supplier_2,2025-11-20,purchase,Renouvellement parc informatique,30 Days,TND
+po_3,supplier_4,2025-12-01,purchase,Fournitures mensuelles décembre,15 Days,TND
+po_4,supplier_7,2025-12-02,purchase,Approvisionnement café et snacks,15 Days,TND
+po_5,supplier_5,2025-12-03,done,Service nettoyage et produits entretien,15 Days,TND
+po_6,supplier_3,2025-11-25,done,Mobilier pour salle de réunion,30 Days,TND
+po_7,supplier_6,2025-12-05,draft,Maintenance électrique préventive,15 Days,TND
+po_8,supplier_8,2025-12-01,purchase,Renouvellement forfait internet,30 Days,TND
+po_9,supplier_9,2025-11-18,done,Fauteuils pour open space,30 Days,TND
+po_10,supplier_2,2025-12-04,draft,Équipement audiovisuel salle conférence,30 Days,TND
+po_11,supplier_4,2025-11-28,purchase,Stock papier et fournitures bureau,15 Days,TND
+po_12,supplier_7,2025-12-06,draft,Café premium pour janvier,15 Days,TND
+po_13,supplier_10,2025-11-22,cancel,Impression cartes de visite - annulée,15 Days,TND
+po_14,supplier_5,2025-12-07,draft,Contrat nettoyage mensuel,30 Days,TND
+po_15,supplier_1,2025-12-08,draft,Bureaux ajustables pour 3 postes,30 Days,TND

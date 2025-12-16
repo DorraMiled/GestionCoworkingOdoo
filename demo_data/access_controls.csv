@@ -1,0 +1,31 @@
+partner_ref,space_ref,access_type,valid_from,valid_until,state,notes
+contact_1,space_4,qr_code,2025-12-01,2026-01-01,active,Accès bureau privé suite executive
+contact_2,space_15,badge,2025-12-01,2026-01-01,active,Badge permanent studio créatif
+contact_3,space_11,qr_code,2025-12-01,2026-01-01,active,Accès Open Space Est
+contact_4,space_21,biometric,2025-12-01,2026-01-01,active,Accès biométrique bureau Omega
+contact_5,space_25,qr_code,2025-12-01,2026-01-01,active,Startup Pack bureau
+contact_6,space_9,qr_code,2025-12-01,2026-01-01,active,Open Space Nord flexible
+contact_7,space_10,badge,2025-12-01,2026-01-01,active,Badge Open Space Sud
+contact_8,space_11,qr_code,2025-12-01,2026-01-01,active,Accès Open Space Est
+contact_9,space_4,badge,2025-12-01,2026-01-01,active,Bureau privé Delta
+contact_10,space_21,qr_code,2025-12-01,2026-01-01,active,Bureau Omega Premium
+contact_11,space_1,qr_code,2025-12-09,2025-12-09,expired,Accès temporaire Bureau Alpha
+contact_12,space_5,qr_code,2025-12-10,2025-12-10,active,Salle réunion Mercury
+contact_13,space_9,qr_code,2025-12-11,2025-12-11,active,Open Space journée
+contact_14,space_2,badge,2025-12-12,2025-12-12,active,Bureau Beta journée
+contact_15,space_6,qr_code,2025-12-13,2025-12-13,active,Salle Venus visioconférence
+contact_16,space_10,qr_code,2025-12-09,2025-12-09,expired,Accès terminé Open Space Sud
+contact_17,space_3,qr_code,2025-12-08,2025-12-08,expired,Bureau Gamma freelance
+contact_18,space_7,badge,2025-12-07,2025-12-07,expired,Salle Mars équipe
+contact_19,space_11,qr_code,2025-12-06,2025-12-06,expired,Open Space Est
+contact_20,space_1,qr_code,2025-12-05,2025-12-05,expired,Bureau Alpha après-midi
+contact_21,space_13,badge,2025-12-15,2025-12-15,active,Conférence Atlas événement
+contact_22,space_8,qr_code,2025-12-16,2025-12-16,active,Salle Jupiter réunion stratégique
+contact_23,space_19,badge,2025-12-17,2025-12-17,active,Formation Alpha équipe
+contact_24,space_12,qr_code,2025-12-18,2025-12-18,active,Open Space Ouest calme
+contact_25,space_2,badge,2025-12-19,2025-12-19,active,Bureau Beta journée complète
+contact_11,space_9,qr_code,2025-11-15,2025-11-15,expired,Accès passé
+contact_12,space_1,qr_code,2025-11-20,2025-11-20,revoked,Accès révoqué demande client
+contact_13,space_5,badge,2025-11-25,2025-11-25,expired,
+contact_14,space_10,qr_code,2025-11-28,2025-11-28,expired,
+contact_15,space_3,qr_code,2025-11-30,2025-11-30,expired,

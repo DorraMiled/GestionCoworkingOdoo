@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_booking_tree" model="ir.ui.view">
+        <field name="name">booking.tree</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state=='draft'" 
+                  decoration-success="state=='confirmed'"
+                  decoration-warning="state=='in_progress'"
+                  decoration-muted="state=='cancel'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="space_id"/>
+                <field name="product_id" optional="show"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="booking_type"/>
+                <field name="duration_hours" optional="hide"/>
+                <field name="total_price" sum="Total"/>
+                <field name="payment_status" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_booking_form" model="ir.ui.view">
+        <field name="name">booking.form</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirmer" type="object" 
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Démarrer" type="object" 
+                            class="oe_highlight" invisible="state != 'confirmed'"/>
+                    <button name="action_complete" string="Terminer" type="object" 
+                            class="oe_highlight" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="Annuler" type="object" 
+                            invisible="state in ['done', 'cancel']"/>
+                    <button name="action_reset_to_draft" string="Remettre en brouillon" type="object" 
+                            invisible="state not in ['cancel']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_access" type="object" 
+                                class="oe_stat_button" icon="fa-qrcode"
+                                invisible="not access_control_id">
+                            <field name="access_control_id" widget="statinfo" string="Accès"/>
+                        </button>
+                        <button name="action_create_access" type="object" 
+                                class="oe_stat_button" icon="fa-key"
+                                invisible="access_control_id or state not in ['confirmed', 'in_progress']">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Créer un</span>
+                                <span class="o_stat_text">Accès</span>
+                            </div>
+                        </button>
+                        <button name="action_view_sale_order" type="object" 
+                                class="oe_stat_button" icon="fa-shopping-cart"
+                                invisible="not sale_order_id">
+                            <field name="sale_order_id" widget="statinfo" string="Commande"/>
+                        </button>
+                        <button name="action_create_feedback" type="object" 
+                                class="oe_stat_button" icon="fa-star"
+                                invisible="state != 'done'">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Donner un</span>
+                                <span class="o_stat_text">Avis</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Référence"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Client">
+                            <field name="partner_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="attendees_count"/>
+                            <field name="user_id" invisible="1"/>
+                        </group>
+                        <group string="Réservation">
+                            <field name="space_id" options="{'no_create': True}"/>
+                            <field name="booking_type" widget="radio"/>
+                            <field name="start_datetime" widget="datetime"/>
+                            <field name="end_datetime" widget="datetime"/>
+                            <label for="duration_hours" string="Durée"/>
+                            <div>
+                                <field name="duration_hours" class="oe_inline"/> heures
+                                <span invisible="booking_type != 'daily'"> / <field name="duration_days" class="oe_inline"/> jours</span>
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Produit/Service">
+                            <field name="product_id" options="{'no_create': True, 'no_open': True}"/>
+                            <div class="alert alert-info" role="alert" invisible="not product_id">
+                                <i class="fa fa-info-circle"/> Sélectionnez un abonnement, pack d'heures ou service additionnel
+                            </div>
+                        </group>
+                        <group string="Tarification">
+                            <field name="unit_price" widget="monetary"/>
+                            <field name="total_price" widget="monetary" class="oe_subtotal_footer_separator"/>
+                            <field name="payment_status" widget="badge" 
+                                   decoration-success="payment_status == 'paid'"
+                                   decoration-warning="payment_status == 'partial'"
+                                   decoration-danger="payment_status == 'not_paid'"/>
+                            <button name="action_update_payment_status" 
+                                    string="🔄 Actualiser Statut Paiement" 
+                                    type="object" 
+                                    class="btn-link"
+                                    help="Cliquez pour forcer la mise à jour du statut de paiement"/>
+                        </group>
+                        <group string="Facturation" invisible="not invoice_id">
+                            <field name="invoice_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Demandes spéciales">
+                            <field name="special_requests" placeholder="Demandes spéciales du client..."/>
+                        </page>
+                        <page string="Intégrations">
+                            <group>
+                                <group string="CRM">
+                                    <field name="opportunity_id" options="{'no_create': True}"/>
+                                </group>
+                                <group string="Calendrier">
+                                    <field name="calendar_event_id" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" placeholder="Notes internes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Calendar View -->
+    <record id="view_booking_calendar" model="ir.ui.view">
+        <field name="name">booking.calendar</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Réservations" date_start="start_datetime" date_stop="end_datetime" 
+                      color="space_id" mode="month">
+                <field name="partner_id"/>
+                <field name="space_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_booking_kanban" model="ir.ui.view">
+        <field name="name">booking.kanban</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="space_id"/>
+                <field name="start_datetime"/>
+                <field name="total_price"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div>
+                                    Client: <field name="partner_id"/>
+                                </div>
+                                <div>
+                                    Espace: <field name="space_id"/>
+                                </div>
+                                <div>
+                                    Début: <field name="start_datetime"/>
+                                </div>
+                                <div>
+                                    Prix: <field name="total_price"/> €
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_booking_search" model="ir.ui.view">
+        <field name="name">booking.search</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="space_id"/>
+                <filter string="Brouillon" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmé" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="En cours" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Terminé" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Non payé" name="not_paid" domain="[('payment_status', '=', 'not_paid')]"/>
+                <filter string="Payé" name="paid" domain="[('payment_status', '=', 'paid')]"/>
+                <separator/>
+                <filter string="Aujourd'hui" name="today" 
+                        domain="[('start_datetime', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00')),
+                                 ('start_datetime', '&lt;=', datetime.datetime.now().strftime('%Y-%m-%d 23:59:59'))]"/>
+                <group expand="0" string="Grouper par">
+                    <filter string="Client" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Espace" name="group_space" context="{'group_by': 'space_id'}"/>
+                    <filter string="Statut" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'booking_type'}"/>
+                    <filter string="Date de début" name="group_start_date" context="{'group_by': 'start_datetime'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <menuitem id="menu_booking_management" name="🗓️Réservations" parent="coworking_space.menu_coworking_space_root" action="action_booking_management" sequence="20"/>
+</odoo>

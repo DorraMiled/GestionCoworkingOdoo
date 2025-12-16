@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- TOP 5 ESPACES LES PLUS RÉSERVÉS -->
+    <record id="view_graph_top_5_reserved" model="ir.ui.view">
+        <field name="name">graph.top.5.reserved</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Top 5 Espaces Réservés" type="bar" sample="1" order="desc">
+                <field name="space_id" type="row"/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="action_graph_top_5_reserved" model="ir.actions.act_window">
+        <field name="name">Top 5 Espaces Réservés</field>
+        <field name="res_model">booking_management.booking</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="view_graph_top_5_reserved"/>
+        <field name="domain">[('state', 'in', ['confirmed', 'in_progress', 'completed']), ('space_id', '!=', False)]</field>
+        <field name="context">{
+            'group_by': ['space_id'],
+            'graph_measure': '__count__',
+            'graph_mode': 'bar',
+            'graph_groupbys': ['space_id']
+        }</field>
+    </record>
+    
+    
+    <!-- ESPACES LES MIEUX NOTÉS -->
+    <record id="view_graph_best_rated" model="ir.ui.view">
+        <field name="name">graph.best.rated</field>
+        <field name="model">feedback_system.feedback</field>
+        <field name="arch" type="xml">
+            <graph string="Espaces Mieux Notés" type="bar" sample="1" order="desc">
+                <field name="space_id" type="row"/>
+                <field name="rating_overall" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="action_graph_best_rated" model="ir.actions.act_window">
+        <field name="name">Espaces Mieux Notés</field>
+        <field name="res_model">feedback_system.feedback</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="view_graph_best_rated"/>
+        <field name="domain">[('space_id', '!=', False)]</field>
+        <field name="context">{
+            'group_by': ['space_id'],
+            'graph_measure': 'rating_overall',
+            'graph_mode': 'bar',
+            'graph_groupbys': ['space_id']
+        }</field>
+    </record>
+    
+    
+    <!-- ÉVOLUTION DES RÉSERVATIONS -->
+    <record id="view_graph_booking_evolution" model="ir.ui.view">
+        <field name="name">graph.booking.evolution</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Évolution des Réservations" type="line" sample="1">
+                <field name="start_datetime" interval="month" type="row"/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="action_graph_booking_evolution" model="ir.actions.act_window">
+        <field name="name">Évolution Réservations</field>
+        <field name="res_model">booking_management.booking</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="view_graph_booking_evolution"/>
+        <field name="domain">[('state', '!=', 'draft')]</field>
+        <field name="context">{
+            'graph_measure': '__count__',
+            'graph_mode': 'line',
+            'graph_groupbys': ['start_datetime:month']
+        }</field>
+    </record>
+    
+    
+    <!-- ÉVOLUTION DE LA SATISFACTION -->
+    <record id="view_graph_satisfaction_evolution" model="ir.ui.view">
+        <field name="name">graph.satisfaction.evolution</field>
+        <field name="model">feedback_system.feedback</field>
+        <field name="arch" type="xml">
+            <graph string="Évolution de la Satisfaction" type="line" sample="1">
+                <field name="create_date" interval="month" type="row"/>
+                <field name="rating_overall" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="action_graph_satisfaction_evolution" model="ir.actions.act_window">
+        <field name="name">Évolution Satisfaction</field>
+        <field name="res_model">feedback_system.feedback</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="view_graph_satisfaction_evolution"/>
+        <field name="domain">[]</field>
+        <field name="context">{
+            'graph_measure': 'rating_overall',
+            'graph_mode': 'line',
+            'graph_groupbys': ['create_date:month']
+        }</field>
+    </record>
+    
+    
+    <!-- REVENUS PAR TYPE D'ESPACE -->
+    <record id="view_graph_revenue_by_type" model="ir.ui.view">
+        <field name="name">graph.revenue.by.type</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Revenus par Type" type="bar" sample="1">
+                <field name="space_id" type="row"/>
+                <field name="total_price" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="action_graph_revenue_by_type" model="ir.actions.act_window">
+        <field name="name">Revenus par Type</field>
+        <field name="res_model">booking_management.booking</field>
+        <field name="view_mode">graph,list</field>
+        <field name="view_id" ref="view_graph_revenue_by_type"/>
+        <field name="domain">[('state', 'in', ['confirmed', 'in_progress', 'completed']), ('space_id', '!=', False)]</field>
+        <field name="context">{
+            'group_by': ['space_id'],
+            'graph_measure': 'total_price',
+            'graph_mode': 'bar',
+            'graph_groupbys': ['space_id']
+        }</field>
+    </record>
+    
+    
+<!-- VUE KANBAN DASHBOARD AVEC TOUS LES GRAPHIQUES -->
+<record id="view_dashboard_kanban" model="ir.ui.view">
+    <field name="name">dashboard.kanban</field>
+    <field name="model">coworking.dashboard</field>
+    <field name="arch" type="xml">
+
+        <kanban class="o_kanban_dashboard o_kanban_ungrouped o_coworking_dashboard" create="false" edit="false" sample="1">
+            <field name="name"/>
+
+            <templates>
+                <t t-name="kanban-box">
+
+                    <!-- CONTENEUR GLOBAL CENTRÉ -->
+                    <div style="
+                        width: 100%;
+                        min-height: 100vh;
+                        display: flex;
+                        justify-content: center;
+                        padding: 30px 20px;
+                        background: #f5f7fa;
+                    ">
+
+                        <!-- CONTENU LIMITÉ MAX 1600px -->
+                        <div style="width: 100%; max-width: 1600px; margin: 0 auto;">
+
+                            <!-- Titre -->
+                            <div class="o_kanban_card_header" style="margin-bottom: 30px;">
+                                <h2 style="text-align: center; font-size: 28px; color: #2c3e50;">
+                                    📊 Dashboard Coworking Global
+                                </h2>
+                            </div>
+
+                            <!-- KPIs -->
+                            <div class="row" style="margin-bottom: 40px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+
+                                <div style="flex: 1; min-width: 250px; max-width: 300px;">
+                                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                        <h3 style="color: white; margin: 0 0 10px 0; font-size: 18px;">📍 Espaces</h3>
+                                        <div style="font-size: 36px; font-weight: bold; color: white;"><field name="total_spaces"/></div>
+                                        <div style="font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 5px;">Disponibles: <field name="available_spaces"/></div>
+                                    </div>
+                                </div>
+
+                                <div style="flex: 1; min-width: 250px; max-width: 300px;">
+                                    <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                        <h3 style="color: white; margin: 0 0 10px 0; font-size: 18px;">🔧 Espace en maintenance</h3>
+                                        <div style="font-size: 36px; font-weight: bold; color: white;"><field name="maintenance_spaces"/></div>
+                                        <div style="font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 5px;">En cours</div>
+                                    </div>
+                                </div>
+
+                                <div style="flex: 1; min-width: 250px; max-width: 300px;">
+                                    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                        <h3 style="color: white; margin: 0 0 10px 0; font-size: 18px;">📅 Réservations</h3>
+                                        <div style="font-size: 36px; font-weight: bold; color: white;"><field name="total_bookings"/></div>
+                                        <div style="font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 5px;">Confirmées: <field name="confirmed_bookings"/></div>
+                                    </div>
+                                </div>
+
+                                <div style="flex: 1; min-width: 250px; max-width: 300px;">
+                                    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                        <h3 style="color: white; margin: 0 0 10px 0; font-size: 18px;">⭐ Satisfaction</h3>
+                                        <div style="font-size: 36px; font-weight: bold; color: white;"><field name="average_rating"/>/5</div>
+                                        <div style="font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 5px;">Avis: <field name="total_feedbacks"/></div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Ligne 1 -->
+                            <div class="row" style="display: flex; gap: 20px; margin-bottom: 25px; justify-content: center;">
+
+                                <div style="flex: 1; max-width: 500px;">
+                                    <div style="background: white; padding: 20px; border: 2px solid #e0e0e0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); height: 100%;">
+                                        <h4 style="text-align: center; color: #1976d2; margin-bottom: 15px; font-size: 18px;">🏆 Top 5 Espaces Réservés</h4>
+                                        <div style="height: 280px; display: flex; align-items: center; justify-content: center;">
+                                            <a type="action" name="%(action_graph_top_5_reserved)d" style="display: block; text-decoration: none;">
+                                                <i class="fa fa-bar-chart fa-4x" style="color: #1976d2;"></i>
+                                                <p style="margin-top: 15px; color: #666; font-size: 14px;">Cliquez pour voir les détails</p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="flex: 1; max-width: 500px;">
+                                    <div style="background: white; padding: 20px; border: 2px solid #e0e0e0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); height: 100%;">
+                                        <h4 style="text-align: center; color: #7b1fa2; margin-bottom: 15px; font-size: 18px;">⭐ Espaces Mieux Notés</h4>
+                                        <div style="height: 280px; display: flex; align-items: center; justify-content: center;">
+                                            <a type="action" name="%(action_graph_best_rated)d" style="display: block; text-decoration: none;">
+                                                <i class="fa fa-star fa-4x" style="color: #ffd700;"></i>
+                                                <p style="margin-top: 15px; color: #666; font-size: 14px;">Cliquez pour voir les détails</p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Ligne 2 -->
+                            <div class="row" style="display: flex; gap: 20px; margin-bottom: 25px; justify-content: center;">
+
+                                <div style="flex: 1; max-width: 500px;">
+                                    <div style="background: white; padding: 20px; border: 2px solid #e0e0e0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); height: 100%;">
+                                        <h4 style="text-align: center; color: #f57c00; margin-bottom: 15px; font-size: 18px;">📈 Évolution Réservations</h4>
+                                        <div style="height: 280px; display: flex; align-items: center; justify-content: center;">
+                                            <a type="action" name="%(action_graph_booking_evolution)d" style="display: block; text-decoration: none;">
+                                                <i class="fa fa-line-chart fa-4x" style="color: #f57c00;"></i>
+                                                <p style="margin-top: 15px; color: #666; font-size: 14px;">Cliquez pour voir les détails</p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="flex: 1; max-width: 500px;">
+                                    <div style="background: white; padding: 20px; border: 2px solid #e0e0e0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); height: 100%;">
+                                        <h4 style="text-align: center; color: #388e3c; margin-bottom: 15px; font-size: 18px;">😊 Évolution Satisfaction</h4>
+                                        <div style="height: 280px; display: flex; align-items: center; justify-content: center;">
+                                            <a type="action" name="%(action_graph_satisfaction_evolution)d" style="display: block; text-decoration: none;">
+                                                <i class="fa fa-smile-o fa-4x" style="color: #388e3c;"></i>
+                                                <p style="margin-top: 15px; color: #666; font-size: 14px;">Cliquez pour voir les détails</p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Ligne 3 -->
+                            <div class="row" style="display: flex; justify-content: center;">
+                                <div style="width: 100%; max-width: 1100px;">
+                                    <div style="background: white; padding: 20px; border: 2px solid #e0e0e0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                                        <h4 style="text-align: center; color: #00796b; margin-bottom: 15px; font-size: 18px;">💰 Revenus par Type d'Espace</h4>
+                                        <div style="height: 280px; display: flex; align-items: center; justify-content: center;">
+                                            <a type="action" name="%(action_graph_revenue_by_type)d" style="display: block; text-decoration: none;">
+                                                <i class="fa fa-money fa-4x" style="color: #00796b;"></i>
+                                                <p style="margin-top: 15px; color: #666; font-size: 14px;">Cliquez pour voir les détails</p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </t>
+            </templates>
+
+        </kanban>
+
+    </field>
+</record>
+
+
+    
+    <!-- Action Dashboard Principal -->
+    <record id="action_main_dashboard" model="ir.actions.act_window">
+        <field name="name">📊 Dashboard Coworking</field>
+        <field name="res_model">coworking.dashboard</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_dashboard_kanban"/>
+        <field name="target">current</field>
+        <field name="context">{'search_default_all': 1}</field>
+        <field name="domain">[]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Bienvenue sur votre Dashboard Coworking!
+            </p>
+        </field>
+    </record>
+    
+    
+    <!-- Menu Principal Dashboard -->
+    <menuitem id="menu_main_dashboard"
+              name="📊 Dashboard"
+              parent="coworking_space.menu_coworking_space_root"
+              action="action_main_dashboard"
+              sequence="1"/>
+              
+</odoo>

@@ -1,0 +1,16 @@
+id,name,work_email,work_phone,mobile_phone,job_title,department
+emp_1,Khalil Ayari,khalil@cowork.com,+21671111222,+21698111222,Directeur Général,Direction
+emp_2,Ines Kamoun,ines@cowork.com,+21670222333,+21697222333,Assistante de Direction,Direction
+emp_3,Mehdi Ferchichi,mehdi@cowork.com,+21673334455,+21696334455,Responsable IT,IT
+emp_4,Sana Maaloul,sana@cowork.com,+21671444555,+21695444555,Responsable Commercial,Commercial
+emp_5,Tarek Zouari,tarek@cowork.com,+21670555666,+21694555666,Chef de Projet,Projets
+emp_6,Olfa Jlassi,olfa@cowork.com,+21673666777,+21693666777,Gestionnaire Espaces,Opérations
+emp_7,Hichem Bouzid,hichem@cowork.com,+21671777888,+21692777888,Responsable Maintenance,Maintenance
+emp_8,Samia Chakroun,samia@cowork.com,+21670888999,+21691888999,Chargée Clientèle,Service Client
+emp_9,Anis Hamrouni,anis@cowork.com,+21673999000,+21690999000,Responsable Marketing,Marketing
+emp_10,Fadwa Rezgui,fadwa@cowork.com,+21671000111,+21689000111,Comptable,Finance
+emp_11,Nizar Mestiri,nizar@cowork.com,+21670111222,+21688111222,Technicien Support,IT
+emp_12,Dorra Ben Ali,dorra@cowork.com,+21673222333,+21687222333,Assistante RH,Ressources Humaines
+emp_13,Wassim Dridi,wassim@cowork.com,+21671333444,+21686333444,Agent Sécurité,Sécurité
+emp_14,Emna Guesmi,emna@cowork.com,+21670444555,+21685444555,Responsable Événements,Marketing
+emp_15,Bilel Ferjani,bilel@cowork.com,+21673555666,+21684555666,Agent d'Accueil,Accueil

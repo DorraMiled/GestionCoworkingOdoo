@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Catégories de produits Coworking -->
+    <record id="product_category_coworking" model="product.category">
+        <field name="name">Services Coworking</field>
+        <field name="parent_id" ref="product.product_category_all"/>
+    </record>
+
+    <record id="product_category_abonnements" model="product.category">
+        <field name="name">Abonnements Mensuels</field>
+        <field name="parent_id" ref="product_category_coworking"/>
+    </record>
+
+    <record id="product_category_packs" model="product.category">
+        <field name="name">Packs d'Heures</field>
+        <field name="parent_id" ref="product_category_coworking"/>
+    </record>
+
+    <!-- ABONNEMENTS MENSUELS -->
+    <record id="product_abonnement_desk_flexible" model="product.product">
+        <field name="name">Abonnement Desk Flexible</field>
+        <field name="categ_id" ref="product_category_abonnements"/>
+        <field name="type">service</field>
+        <field name="list_price">450.00</field>
+        <field name="standard_price">240.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Abonnement mensuel pour accès illimité aux postes flexibles (Open Space)
+- Accès 24h/24, 7j/7
+- Wifi haut débit inclus
+- Accès cuisine et espaces communs
+- 1 casier de rangement
+        </field>
+    </record>
+
+    <record id="product_abonnement_bureau_prive" model="product.product">
+        <field name="name">Abonnement Bureau Privé</field>
+        <field name="categ_id" ref="product_category_abonnements"/>
+        <field name="type">service</field>
+        <field name="list_price">1350.00</field>
+        <field name="standard_price">750.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Abonnement mensuel pour bureau privé (2-4 personnes)
+- Bureau privé dédié avec clé
+- Accès 24h/24, 7j/7
+- Wifi haut débit + ligne téléphonique
+- Nom sur la porte
+- Accès salles de réunion (sous réservation)
+        </field>
+    </record>
+
+    <record id="product_abonnement_bureau_equipe" model="product.product">
+        <field name="name">Abonnement Bureau Équipe</field>
+        <field name="categ_id" ref="product_category_abonnements"/>
+        <field name="type">service</field>
+        <field name="list_price">2550.00</field>
+        <field name="standard_price">1500.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Abonnement mensuel pour bureau équipe (5-8 personnes)
+- Grand bureau privé équipé
+- Accès 24h/24, 7j/7
+- Wifi + téléphone + imprimante
+- Espace de rangement
+- 10h de salle de réunion offertes/mois
+        </field>
+    </record>
+
+    <record id="product_abonnement_premium" model="product.product">
+        <field name="name">Abonnement Premium</field>
+        <field name="categ_id" ref="product_category_abonnements"/>
+        <field name="type">service</field>
+        <field name="list_price">3600.00</field>
+        <field name="standard_price">2100.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Abonnement mensuel Premium (jusqu'à 10 personnes)
+- Suite privée avec espaces modulables
+- Accès 24h/24, 7j/7
+- Équipements haut de gamme
+- Domiciliation d'entreprise
+- 20h de salle de réunion offertes/mois
+- Service de secrétariat (5h/mois)
+        </field>
+    </record>
+
+    <!-- PACKS D'HEURES -->
+    <record id="product_pack_10h" model="product.product">
+        <field name="name">Pack 10 Heures</field>
+        <field name="categ_id" ref="product_category_packs"/>
+        <field name="type">service</field>
+        <field name="list_price">360.00</field>
+        <field name="standard_price">180.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Pack de 10 heures d'accès aux espaces de coworking
+- 36 TND/heure (au lieu de 45 TND)
+- Valable 3 mois
+- Utilisable sur tous les espaces disponibles
+- Réservation en ligne
+        </field>
+    </record>
+
+    <record id="product_pack_20h" model="product.product">
+        <field name="name">Pack 20 Heures</field>
+        <field name="categ_id" ref="product_category_packs"/>
+        <field name="type">service</field>
+        <field name="list_price">660.00</field>
+        <field name="standard_price">330.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Pack de 20 heures d'accès aux espaces de coworking
+- 33 TND/heure (au lieu de 45 TND)
+- Valable 3 mois
+- Utilisable sur tous les espaces disponibles
+- Réservation en ligne
+- 1h de salle de réunion offerte
+        </field>
+    </record>
+
+    <record id="product_pack_50h" model="product.product">
+        <field name="name">Pack 50 Heures</field>
+        <field name="categ_id" ref="product_category_packs"/>
+        <field name="type">service</field>
+        <field name="list_price">1500.00</field>
+        <field name="standard_price">750.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Pack de 50 heures d'accès aux espaces de coworking
+- 30 TND/heure (au lieu de 45 TND)
+- Valable 6 mois
+- Utilisable sur tous les espaces disponibles
+- Réservation prioritaire
+- 3h de salle de réunion offertes
+        </field>
+    </record>
+
+    <record id="product_pack_100h" model="product.product">
+        <field name="name">Pack 100 Heures</field>
+        <field name="categ_id" ref="product_category_packs"/>
+        <field name="type">service</field>
+        <field name="list_price">2700.00</field>
+        <field name="standard_price">1350.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Pack de 100 heures d'accès aux espaces de coworking
+- 27 TND/heure (au lieu de 45 TND)
+- Valable 12 mois
+- Utilisable sur tous les espaces disponibles
+- Réservation prioritaire
+- 10h de salle de réunion offertes
+- Accès événements networking
+        </field>
+    </record>
+
+    <!-- SERVICES ADDITIONNELS -->
+    <record id="product_domiciliation" model="product.product">
+        <field name="name">Domiciliation d'Entreprise</field>
+        <field name="categ_id" ref="product_category_coworking"/>
+        <field name="type">service</field>
+        <field name="list_price">240.00</field>
+        <field name="standard_price">120.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Service de domiciliation mensuel
+- Adresse professionnelle prestigieuse
+- Réception et gestion du courrier
+- Notification par email
+- Réexpédition sur demande
+        </field>
+    </record>
+
+    <record id="product_salle_reunion_heure" model="product.product">
+        <field name="name">Location Salle de Réunion (par heure)</field>
+        <field name="categ_id" ref="product_category_coworking"/>
+        <field name="type">service</field>
+        <field name="list_price">120.00</field>
+        <field name="standard_price">60.00</field>
+        <field name="uom_id" ref="uom.product_uom_hour"/>
+        <field name="uom_po_id" ref="uom.product_uom_hour"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Location de salle de réunion à l'heure
+- Capacité 6-12 personnes
+- Équipement audiovisuel
+- Tableau blanc
+- Wifi haut débit
+- Café et eau inclus
+        </field>
+    </record>
+
+    <record id="product_conference_journee" model="product.product">
+        <field name="name">Salle de Conférence (journée)</field>
+        <field name="categ_id" ref="product_category_coworking"/>
+        <field name="type">service</field>
+        <field name="list_price">1800.00</field>
+        <field name="standard_price">900.00</field>
+        <field name="uom_id" ref="uom.product_uom_day"/>
+        <field name="uom_po_id" ref="uom.product_uom_day"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Location salle de conférence pour la journée
+- Capacité jusqu'à 50 personnes
+- Équipement audiovisuel HD
+- Visioconférence professionnelle
+- Sonorisation
+- Pause café matin et après-midi
+- Support technique
+        </field>
+    </record>
+
+    <record id="product_casier" model="product.product">
+        <field name="name">Location Casier de Rangement</field>
+        <field name="categ_id" ref="product_category_coworking"/>
+        <field name="type">service</field>
+        <field name="list_price">75.00</field>
+        <field name="standard_price">30.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Location mensuelle d'un casier sécurisé
+- Casier individuel avec clé
+- Accès 24h/24
+- Dimensions: 30x40x50cm
+        </field>
+    </record>
+
+    <record id="product_impression" model="product.product">
+        <field name="name">Forfait Impression 100 Pages</field>
+        <field name="categ_id" ref="product_category_coworking"/>
+        <field name="type">service</field>
+        <field name="list_price">45.00</field>
+        <field name="standard_price">15.00</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="invoice_policy">order</field>
+        <field name="description">
+Forfait impression/photocopie 100 pages
+- Noir et blanc ou couleur
+- Formats A4/A3
+- Recto/Verso disponible
+- Valable 1 mois
+        </field>
+    </record>
+
+</odoo>

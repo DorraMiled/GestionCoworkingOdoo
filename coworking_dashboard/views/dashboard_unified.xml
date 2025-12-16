@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Dashboard Unifié Form View avec tous les graphiques -->
+    <record id="view_dashboard_unified_form" model="ir.ui.view">
+        <field name="name">dashboard.unified.form</field>
+        <field name="model">coworking.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard Global" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title mb-4">
+                        <h1>📊 Dashboard Coworking - Vue Globale</h1>
+                    </div>
+                    
+                    <!-- Section KPIs -->
+                    <group>
+                        <group string="📍 Espaces" class="col-4">
+                            <field name="total_spaces"/>
+                            <field name="available_spaces"/>
+                            <field name="occupied_spaces"/>
+                        </group>
+                        <group string="📅 Réservations" class="col-4">
+                            <field name="total_bookings"/>
+                            <field name="confirmed_bookings"/>
+                            <field name="total_revenue" widget="monetary"/>
+                        </group>
+                        <group string="⭐ Avis Clients" class="col-4">
+                            <field name="total_feedbacks"/>
+                            <field name="average_rating"/>
+                        </group>
+                    </group>
+                    
+                    <separator/>
+                    
+                    <!-- Ligne 1: Top 5 Réservés + Mieux Notés -->
+                    <group col="2" class="mt-3">
+                        <group string="🏆 Top 5 Espaces les Plus Réservés" class="oe_dashboard_column">
+                            <field name="name" invisible="1"/>
+                            <graph type="bar" string="Top 5 Réservés">
+                                <field name="space_id" type="row"/>
+                            </graph>
+                        </group>
+                        <group string="⭐ Espaces les Mieux Notés" class="oe_dashboard_column">
+                            <graph type="bar" string="Mieux Notés">
+                                <field name="space_id" type="row"/>
+                            </graph>
+                        </group>
+                    </group>
+                    
+                    <!-- Ligne 2: Évolution Réservations + Évolution Satisfaction -->
+                    <group col="2" class="mt-3">
+                        <group string="📈 Évolution des Réservations" class="oe_dashboard_column">
+                            <graph type="line" string="Évolution Réservations">
+                                <field name="start_datetime" interval="month" type="row"/>
+                            </graph>
+                        </group>
+                        <group string="😊 Évolution de la Satisfaction" class="oe_dashboard_column">
+                            <graph type="line" string="Évolution Satisfaction">
+                                <field name="create_date" interval="month" type="row"/>
+                            </graph>
+                        </group>
+                    </group>
+                    
+                    <!-- Ligne 3: Revenus par Type (pleine largeur) -->
+                    <group class="mt-3">
+                        <group string="💰 Revenus par Type d'Espace" class="oe_dashboard_column">
+                            <graph type="bar" string="Revenus par Type">
+                                <field name="space_type" type="row"/>
+                            </graph>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action pour Dashboard Unifié -->
+    <record id="action_dashboard_unified" model="ir.actions.act_window">
+        <field name="name">📊 Dashboard Global</field>
+        <field name="res_model">coworking.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_dashboard_unified_form"/>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <!-- Menu Dashboard -->
+    <menuitem id="menu_dashboard_unified"
+              name="📊 Dashboard"
+              parent="coworking_space.menu_coworking_root"
+              action="action_dashboard_unified"
+              sequence="1"/>
+              
+</odoo>

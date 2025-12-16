@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_access_control_user,access.access.control.user,model_access_control_access,base.group_user,1,1,1,0
+access_access_control_manager,access.access.control.manager,model_access_control_access,base.group_system,1,1,1,1
+access_access_control_portal,access.access.control.portal,model_access_control_access,base.group_portal,1,0,0,0

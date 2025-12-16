@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_feedback_user,access.feedback.user,model_feedback_system_feedback,base.group_user,1,1,1,1
+access_feedback_portal,access.feedback.portal,model_feedback_system_feedback,base.group_portal,1,1,1,0
+access_feedback_public,access.feedback.public,model_feedback_system_feedback,base.group_public,1,0,1,0

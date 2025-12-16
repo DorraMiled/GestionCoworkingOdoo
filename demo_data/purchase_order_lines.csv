@@ -1,0 +1,46 @@
+order_id,product_id,product_qty,price_unit,name
+po_1,prod_pur_1,5,650,Bureau ergonomique professionnel
+po_1,prod_pur_2,5,200,Chaise de bureau ergonomique
+po_1,prod_pur_35,2,120,Tableau blanc magnétique 120x90
+po_2,prod_pur_6,3,1950,Ordinateur portable Dell Latitude
+po_2,prod_pur_7,3,360,Écran LCD 24 pouces
+po_2,prod_pur_8,1,480,Imprimante multifonction HP
+po_2,prod_pur_9,1,240,Routeur WiFi professionnel
+po_3,prod_pur_13,30,8,Ramette papier A4 80g
+po_3,prod_pur_14,15,4,Kit stylos assortis
+po_3,prod_pur_15,5,12,Agrafeuse professionnelle
+po_3,prod_pur_16,20,2.5,Classeurs A4
+po_3,prod_pur_17,10,6,Post-it repositionnables
+po_4,prod_pur_23,8,48,Café en grains arabica 1kg
+po_4,prod_pur_24,5,20,Thé variés boîte 100 sachets
+po_4,prod_pur_25,12,32,Snacks variés box
+po_4,prod_pur_26,10,12,Eau minérale pack 24x50cl
+po_4,prod_pur_27,8,8,Gobelets jetables 20cl
+po_5,prod_pur_29,3,40,Kit produits nettoyage
+po_5,prod_pur_31,2,20,Savon liquide mains 5L
+po_5,prod_pur_32,5,12,Sacs poubelle 50L noirs
+po_5,prod_pur_33,4,18,Essuie-mains papier
+po_5,prod_pur_34,1,35,Gel hydroalcoolique 5L
+po_6,prod_pur_3,2,950,Table de réunion 8 places
+po_6,prod_pur_5,16,180,Fauteuil conférence
+po_6,prod_pur_4,1,720,Canapé lounge 3 places
+po_7,prod_pur_19,20,6,Ampoules LED 15W
+po_7,prod_pur_20,10,16,Multiprise parafoudre 6 prises
+po_7,prod_pur_21,15,9,Câbles réseau RJ45 Cat6
+po_7,prod_pur_22,8,15,Rallonge électrique 5m
+po_8,prod_pur_9,2,240,Routeur WiFi professionnel
+po_9,prod_pur_2,12,200,Chaise de bureau ergonomique
+po_9,prod_pur_4,2,720,Canapé lounge 3 places
+po_10,prod_pur_12,5,90,Webcam Full HD
+po_10,prod_pur_7,2,360,Écran LCD 24 pouces
+po_11,prod_pur_13,40,8,Ramette papier A4 80g
+po_11,prod_pur_14,20,4,Kit stylos assortis
+po_11,prod_pur_16,30,2.5,Classeurs A4
+po_11,prod_pur_18,50,1.5,Chemises à rabats
+po_12,prod_pur_23,10,48,Café en grains arabica 1kg
+po_12,prod_pur_24,6,20,Thé variés boîte 100 sachets
+po_12,prod_pur_28,5,6,Sucre bûchettes 1kg
+po_14,prod_pur_29,5,40,Kit produits nettoyage
+po_14,prod_pur_30,3,65,Poubelle professionnelle 50L
+po_15,prod_pur_1,3,650,Bureau ergonomique professionnel
+po_15,prod_pur_2,3,200,Chaise de bureau ergonomique

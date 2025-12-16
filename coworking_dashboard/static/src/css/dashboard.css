@@ -1,0 +1,34 @@
+/* Surcharge des styles Odoo pour le dashboard */
+
+/* Force la largeur complète du kanban record */
+.o_coworking_dashboard .o_kanban_record {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Supprime les styles de card par défaut */
+.o_coworking_dashboard .o_kanban_card_content {
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Permet au dashboard de prendre toute la largeur */
+.o_coworking_dashboard.o_kanban_view {
+    max-width: none !important;
+}
+
+/* Supprime les contraintes de largeur sur le kanban ungrouped */
+.o_coworking_dashboard.o_kanban_ungrouped > .o_kanban_record {
+    width: 100% !important;
+    flex: none !important;
+}
+
+/* Force le conteneur principal à être en pleine largeur */
+.o_coworking_dashboard .o_kanban_renderer {
+    max-width: none !important;
+    width: 100% !important;
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu item pour le site web -->
+    <record id="menu_feedback_website" model="website.menu">
+        <field name="name">Donner un Avis</field>
+        <field name="url">/feedback/submit</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="menu_feedback_list_website" model="website.menu">
+        <field name="name">Avis Clients</field>
+        <field name="url">/feedback/list</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">61</field>
+    </record>
+</odoo>

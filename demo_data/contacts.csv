@@ -1,0 +1,27 @@
+id,name,is_company,email,phone,mobile,street,city,zip,country_id,website,vat
+contact_1,TechHub SARL,True,contact@techhub.com,+21671234567,+21698765432,15 Rue du Lac,Tunis,1053,TN,www.techhub.com,TN123456789
+contact_2,Digital Office,True,info@digitaloffice.com,+21670111222,+21697654321,Avenue de Carthage,Ariana,2080,TN,www.digitaloffice.com,TN234567890
+contact_3,StartupLab Tunisia,True,hello@startuplab.tn,+21671555666,+21696543210,Zone Industrielle,La Marsa,2070,TN,www.startuplab.tn,TN345678901
+contact_4,Innovation Hub,True,contact@innovhub.tn,+21670888999,+21695432109,Rue Ali Bach Hamba,Sfax,3000,TN,www.innovhub.tn,TN456789012
+contact_5,Creative Space SARL,True,info@creativespace.tn,+21671777888,+21694321098,Avenue Habib Bourguiba,Sousse,4000,TN,www.creativespace.tn,TN567890123
+contact_6,Business Center Tunis,True,contact@businesscenter.tn,+21670666777,+21693210987,Rue de la République,Tunis,1001,TN,www.businesscenter.tn,TN678901234
+contact_7,Coworking Plus,True,info@coworkingplus.tn,+21671444555,+21692109876,Avenue de la Liberté,Ben Arous,2013,TN,www.coworkingplus.tn,TN789012345
+contact_8,Tech Valley,True,hello@techvalley.tn,+21670333444,+21691098765,Rue Mongi Slim,Nabeul,8000,TN,www.techvalley.tn,TN890123456
+contact_9,Entreprise Digitale,True,contact@entdigitale.tn,+21671222333,+21690987654,Zone Technologique,Manouba,2010,TN,www.entdigitale.tn,TN901234567
+contact_10,Smart Office Tunisia,True,info@smartoffice.tn,+21670111000,+21689876543,Rue Ibn Khaldoun,Bizerte,7000,TN,www.smartoffice.tn,TN012345678
+contact_11,Amine Ben Salah,False,amine.ben@gmail.com,+21622233444,+21622233444,Rue Ibn Khaldoun 45,Tunis,1002,TN,,,
+contact_12,Sarra Miled,False,sarra.m@gmail.com,+21650112233,+21650112233,Rue Ennasr 78,Ariana,2037,TN,,,
+contact_13,Mohamed Trabelsi,False,mohamed.t@outlook.com,+21623456789,+21623456789,Avenue de Paris,Tunis,1000,TN,,,
+contact_14,Leila Gharbi,False,leila.g@yahoo.fr,+21651234567,+21651234567,Rue de Marseille,La Marsa,2078,TN,,,
+contact_15,Youssef Nasri,False,youssef.n@gmail.com,+21624567890,+21624567890,Cité Jardins,Sfax,3029,TN,,,
+contact_16,Amira Bouazizi,False,amira.b@hotmail.com,+21652345678,+21652345678,Rue Habib Thameur,Sousse,4000,TN,,,
+contact_17,Karim Hamdi,False,karim.h@gmail.com,+21625678901,+21625678901,Avenue de Carthage,Tunis,1005,TN,,,
+contact_18,Nadia Sfar,False,nadia.s@outlook.fr,+21653456789,+21653456789,Rue Ali Belhouane,Ariana,2080,TN,,,
+contact_19,Riadh Jemni,False,riadh.j@gmail.com,+21626789012,+21626789012,Rue du Lac,Tunis,1053,TN,,,
+contact_20,Hanen Mkadmi,False,hanen.m@yahoo.com,+21654567890,+21654567890,Avenue Habib Bourguiba,Nabeul,8000,TN,,,
+contact_21,Walid Chaari,False,walid.c@gmail.com,+21627890123,+21627890123,Rue de la Liberté,Bizerte,7000,TN,,,
+contact_22,Soumaya Ferchichi,False,soumaya.f@hotmail.fr,+21655678901,+21655678901,Cité El Ghazala,Ariana,2088,TN,,,
+contact_23,Firas Ayari,False,firas.a@gmail.com,+21628901234,+21628901234,Rue Mongi Slim,Tunis,1001,TN,,,
+contact_24,Rim Karoui,False,rim.k@outlook.com,+21656789012,+21656789012,Avenue de France,Sousse,4023,TN,,,
+contact_25,Mehdi Ben Ahmed,False,mehdi.ba@gmail.com,+21629012345,+21629012345,Rue de Russie,Sfax,3000,TN,,,
+contact_26,Espace Coworking Staff,True,staff@cowork.com,+21671222222,+21698222222,Avenue Bourguiba,Tunis,1001,TN,www.cowork.com,TN111222333

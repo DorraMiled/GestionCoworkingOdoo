@@ -1,0 +1,36 @@
+id,name,detailed_type,standard_price,list_price,purchase_ok,sale_ok,description
+prod_pur_1,Bureau ergonomique professionnel,Goods,650,800,TRUE,FALSE,Bureau réglable en hauteur avec plateau 160x80cm
+prod_pur_2,Chaise de bureau ergonomique,Goods,200,250,TRUE,FALSE,Chaise avec support lombaire et accoudoirs réglables
+prod_pur_3,Table de réunion 8 places,Goods,950,1200,TRUE,FALSE,Table ovale 240x120cm en bois massif
+prod_pur_4,Canapé lounge 3 places,Goods,720,900,TRUE,FALSE,Canapé en tissu pour espace détente
+prod_pur_5,Fauteuil conférence,Goods,180,230,TRUE,FALSE,Fauteuil empilable pour salle de conférence
+prod_pur_6,Ordinateur portable Dell Latitude,Goods,1950,2400,TRUE,FALSE,Core i7 16GB RAM 512GB SSD
+prod_pur_7,Écran LCD 24 pouces,Goods,360,450,TRUE,FALSE,Full HD IPS avec support VESA
+prod_pur_8,Imprimante multifonction HP,Goods,480,600,TRUE,FALSE,Impression couleur A4 recto-verso
+prod_pur_9,Routeur WiFi professionnel,Goods,240,300,TRUE,FALSE,Double bande Gigabit pour 50 utilisateurs
+prod_pur_10,Clavier sans fil ergonomique,Goods,45,60,TRUE,FALSE,Clavier silencieux avec pavé numérique
+prod_pur_11,Souris sans fil,Goods,18,25,TRUE,FALSE,Souris optique rechargeable
+prod_pur_12,Webcam Full HD,Goods,90,120,TRUE,FALSE,1080p avec microphone intégré
+prod_pur_13,Ramette papier A4 80g,Goods,8,10,TRUE,FALSE,500 feuilles blanches
+prod_pur_14,Kit stylos assortis,Goods,4,5,TRUE,FALSE,10 stylos couleurs variées
+prod_pur_15,Agrafeuse professionnelle,Goods,12,15,TRUE,FALSE,Capacité 50 feuilles
+prod_pur_16,Classeurs A4,Goods,2.5,3,TRUE,FALSE,Dos 8cm carton rigide
+prod_pur_17,Post-it repositionnables,Goods,6,8,TRUE,FALSE,Pack 12 blocs couleurs
+prod_pur_18,Chemises à rabats,Goods,1.5,2,TRUE,FALSE,Carton 400g format A4
+prod_pur_19,Ampoules LED 15W,Goods,6,8,TRUE,FALSE,Blanc chaud E27 lot de 4
+prod_pur_20,Multiprise parafoudre 6 prises,Goods,16,20,TRUE,FALSE,Protection surtension avec interrupteur
+prod_pur_21,Câbles réseau RJ45 Cat6,Goods,9,12,TRUE,FALSE,Lot de 5 câbles 2m
+prod_pur_22,Rallonge électrique 5m,Goods,15,18,TRUE,FALSE,4 prises avec enrouleur
+prod_pur_23,Café en grains arabica 1kg,Goods,48,60,TRUE,FALSE,Café torréfié premium pour machine
+prod_pur_24,Thé variés boîte 100 sachets,Goods,20,25,TRUE,FALSE,Assortiment thé vert noir et infusions
+prod_pur_25,Snacks variés box,Goods,32,40,TRUE,FALSE,Biscuits chips fruits secs
+prod_pur_26,Eau minérale pack 24x50cl,Goods,12,15,TRUE,FALSE,Eau plate en bouteilles
+prod_pur_27,Gobelets jetables 20cl,Goods,8,10,TRUE,FALSE,Lot 100 gobelets carton
+prod_pur_28,Sucre bûchettes 1kg,Goods,6,8,TRUE,FALSE,Boîte 500 dosettes individuelles
+prod_pur_29,Kit produits nettoyage,Goods,40,50,TRUE,FALSE,Détergents désinfectants chiffons
+prod_pur_30,Poubelle professionnelle 50L,Goods,65,80,TRUE,FALSE,Inox avec pédale couvercle amovible
+prod_pur_31,Savon liquide mains 5L,Goods,20,25,TRUE,FALSE,Savon antibactérien bidon recharge
+prod_pur_32,Sacs poubelle 50L noirs,Goods,12,15,TRUE,FALSE,Rouleau 25 sacs résistants
+prod_pur_33,Essuie-mains papier,Goods,18,22,TRUE,FALSE,Carton 12 paquets 150 feuilles
+prod_pur_34,Gel hydroalcoolique 5L,Goods,35,45,TRUE,FALSE,Solution désinfectante mains bidon
+prod_pur_35,Tableau blanc magnétique 120x90,Goods,120,150,TRUE,FALSE,Tableau effaçable avec accessoires

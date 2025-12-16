@@ -1,0 +1,26 @@
+partner_ref,opportunity_name,expected_revenue,probability,stage,description,priority
+__import__.contact_1,Contrat Annuel Bureaux,45000,75,Qualifié,Intéressé par 3 bureaux privés pour 12 mois,2
+__import__.contact_2,Abonnement Premium 6 mois,21600,60,Proposition,Négociation en cours pour suite premium,2
+__import__.contact_3,Pack Formation Entreprise,15000,50,Proposition,Besoin salles formation pour équipe 25 personnes,1
+__import__.contact_4,Location Salle Conférence,8000,80,Qualifié,Événement trimestriel prévu,1
+__import__.contact_5,Abonnement Startup,16200,70,Qualifié,Jeune entreprise cherche bureau équipe,2
+__import__.contact_6,Pack Coworking Flexible,5400,40,Nouveau,Contact initial - Intérêt Open Space,0
+__import__.contact_7,Domiciliation + Services,7200,65,Proposition,Souhaite domiciliation avec secrétariat,1
+__import__.contact_8,Bureau Privé 12 mois,16200,85,Gagné,Contrat signé - Démarrage prévu,3
+__import__.contact_9,Pack Réunions Annuel,12000,55,Proposition,Besoin récurrent salles réunion,1
+__import__.contact_10,Abonnement Basic,5400,45,Nouveau,Demande information tarifs,0
+__import__.contact_11,Location Ponctuelle,2500,30,Nouveau,Intérêt pour locations occasionnelles,0
+__import__.contact_12,Pack 100 Heures,2700,70,Qualifié,Freelance cherche flexibilité,1
+__import__.contact_13,Bureau Partagé,10800,60,Proposition,Recherche poste fixe Open Space,1
+__import__.contact_14,Événement Networking,12000,50,Proposition,Organisation événement 80 personnes,2
+__import__.contact_15,Formation Mensuelle,14400,65,Qualifié,Besoin salle formation régulière,1
+__import__.contact_16,Abonnement Étudiant,2400,80,Qualifié,Étudiant entrepreneur,0
+__import__.contact_17,Pack Week Pass,880,40,Nouveau,Test avant abonnement mensuel,0
+__import__.contact_18,Bureau Executive,43200,75,Gagné,Contrat Premium 12 mois signé,3
+__import__.contact_19,Location Studio Créatif,6600,55,Proposition,Agence créative - Besoin ponctuel,1
+__import__.contact_20,Pack Parking + Bureau,18000,70,Qualifié,Souhaite bureau avec parking,2
+__import__.contact_21,Salle Conférence Annuelle,21600,60,Proposition,4 événements prévus dans l'année,2
+__import__.contact_22,Abonnement Desk Flexible,5400,90,Gagné,Démarrage immédiat confirmé,3
+__import__.contact_23,Pack Meeting 10h,1000,45,Nouveau,Besoin ponctuel réunions,0
+__import__.contact_24,Bureau Startup Pack,3600,65,Qualifié,Jeune structure 4 personnes,1
+__import__.contact_25,Domiciliation Simple,2880,75,Qualifié,Besoin adresse professionnelle,1

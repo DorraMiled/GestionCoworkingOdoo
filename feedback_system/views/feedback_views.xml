@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_feedback_tree" model="ir.ui.view">
+        <field name="name">feedback.tree</field>
+        <field name="model">feedback_system.feedback</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state=='published'" decoration-muted="state=='archived'">
+                <field name="partner_id"/>
+                <field name="space_id"/>
+                <field name="rating_overall"/>
+                <field name="rating_average"/>
+                <field name="state" widget="badge"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_feedback_form" model="ir.ui.view">
+        <field name="name">feedback.form</field>
+        <field name="model">feedback_system.feedback</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_publish" string="Publier" type="object" 
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_archive" string="Archiver" type="object" 
+                            invisible="state == 'archived'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,published"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Informations">
+                            <field name="partner_id"/>
+                            <field name="space_id"/>
+                            <field name="is_public"/>
+                        </group>
+                        <group string="Notes globales">
+                            <field name="rating_overall"/>
+                            <field name="rating_average"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notations détaillées">
+                            <group>
+                                <group>
+                                    <field name="rating_comfort"/>
+                                    <field name="rating_cleanliness"/>
+                                    <field name="rating_equipment"/>
+                                </group>
+                                <group>
+                                    <field name="rating_noise"/>
+                                    <field name="rating_connectivity"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Commentaires">
+                            <group>
+                                <field name="comment" placeholder="Commentaire général..."/>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="positive_points" placeholder="Points positifs..."/>
+                                </group>
+                                <group>
+                                    <field name="negative_points" placeholder="Points à améliorer..."/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="suggestions" placeholder="Suggestions..."/>
+                            </group>
+                        </page>
+                        <page string="Réponse">
+                            <group>
+                                <field name="response" placeholder="Réponse de l'équipe..."/>
+                                <field name="response_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_feedback_system" name="💬Feedbacks" parent="coworking_space.menu_coworking_space_root" action="action_feedback_system" sequence="30"/>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Enregistrement Dashboard par défaut -->
+        <record id="dashboard_default_record" model="coworking.dashboard">
+            <field name="name">Dashboard Global</field>
+        </record>
+    </data>
+</odoo>

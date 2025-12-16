@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ========================================== -->
+    <!-- GRAPHIQUES DASHBOARD PRINCIPAL            -->
+    <!-- ========================================== -->
+    
+    <!-- Graphique 1: Nombre de Salles par Type -->
+    <record id="view_dashboard_space_by_type" model="ir.ui.view">
+        <field name="name">dashboard.space.by.type</field>
+        <field name="model">coworking_space.space</field>
+        <field name="arch" type="xml">
+            <graph string="Répartition par Type" type="pie" sample="1">
+                <field name="space_type"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique 2: Top 5 Espaces les Plus Réservés -->
+    <record id="view_dashboard_top_spaces" model="ir.ui.view">
+        <field name="name">dashboard.top.spaces</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Top Espaces les Plus Réservés" type="bar" order="desc" sample="1">
+                <field name="space_id"/>
+                <field name="id" type="measure" string="Nombre de Réservations"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique 3: Meilleurs Espaces selon Feedbacks -->
+    <record id="view_dashboard_best_rated_spaces" model="ir.ui.view">
+        <field name="name">dashboard.best.rated.spaces</field>
+        <field name="model">feedback_system.feedback</field>
+        <field name="arch" type="xml">
+            <graph string="Espaces les Mieux Notés" type="bar" order="desc" sample="1">
+                <field name="space_id"/>
+                <field name="rating_overall" type="measure" string="Note Moyenne"/>
+                <field name="id" type="measure" string="Nombre d'Avis"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique 4: Évolution des Réservations -->
+    <record id="view_dashboard_booking_evolution" model="ir.ui.view">
+        <field name="name">dashboard.booking.evolution</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Évolution des Réservations" type="line" sample="1">
+                <field name="start_datetime" interval="month"/>
+                <field name="id" type="measure" string="Réservations"/>
+                <field name="total_price" type="measure" string="CA (TND)"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique 5: Revenus par Type d'Espace -->
+    <record id="view_dashboard_revenue_by_type" model="ir.ui.view">
+        <field name="name">dashboard.revenue.by.type</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Revenus par Type d'Espace" type="bar" sample="1">
+                <field name="space_id" invisible="1"/>
+                <field name="total_price" type="measure" string="Chiffre d'Affaires (TND)"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique 6: Satisfaction Globale -->
+    <record id="view_dashboard_satisfaction" model="ir.ui.view">
+        <field name="name">dashboard.satisfaction</field>
+        <field name="model">feedback_system.feedback</field>
+        <field name="arch" type="xml">
+            <graph string="Évolution de la Satisfaction" type="line" sample="1">
+                <field name="create_date" interval="month"/>
+                <field name="rating_overall" type="measure" string="Note Moyenne"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- TABLEAUX CROISÉS DYNAMIQUES               -->
+    <!-- ========================================== -->
+    
+    <!-- Pivot 1: Analyse Complète Réservations -->
+    <record id="view_dashboard_booking_pivot" model="ir.ui.view">
+        <field name="name">dashboard.booking.pivot</field>
+        <field name="model">booking_management.booking</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des Réservations" sample="1">
+                <field name="start_datetime" interval="month" type="row"/>
+                <field name="space_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="id" string="Réservations" type="measure"/>
+                <field name="total_price" type="measure" string="CA (TND)"/>
+                <field name="duration_hours" type="measure" string="Heures"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Pivot 2: Performance des Espaces -->
+    <record id="view_dashboard_space_performance_pivot" model="ir.ui.view">
+        <field name="name">dashboard.space.performance.pivot</field>
+        <field name="model">coworking_space.space</field>
+        <field name="arch" type="xml">
+            <pivot string="Performance des Espaces" sample="1">
+                <field name="space_type" type="row"/>
+                <field name="name" type="row"/>
+                <field name="is_available" type="col"/>
+                <field name="capacity" type="measure" string="Capacité Totale"/>
+                <field name="hourly_rate" type="measure" string="Tarif Moyen/h (TND)"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- ACTION DASHBOARD PRINCIPAL                -->
+    <!-- ========================================== -->
+    
+    <record id="action_main_dashboard" model="ir.actions.act_window">
+        <field name="name">📊 Dashboard Global</field>
+        <field name="res_model">coworking_space.space</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_dashboard_space_by_type"/>
+        <field name="help" type="html">
+            <div style="max-width: 1000px; margin: 60px auto; font-family: 'Segoe UI', Arial, sans-serif;">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <div style="font-size: 72px; margin-bottom: 25px;">📊</div>
+                    <h1 style="font-size: 36px; color: #1a1a1a; margin: 0 0 20px 0; font-weight: 300;">Dashboard Général</h1>
+                    <p style="font-size: 18px; color: #666; line-height: 1.8; max-width: 700px; margin: 0 auto;">
+                        Vue d'ensemble complète de votre activité : espaces, réservations et satisfaction client
+                    </p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px;">
+                    <!-- Card Espaces -->
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 16px; padding: 35px; text-align: center; box-shadow: 0 8px 20px rgba(102,126,234,0.3);">
+                        <div style="font-size: 48px; margin-bottom: 15px;">🏢</div>
+                        <h3 style="font-size: 20px; margin: 0 0 12px 0; font-weight: 500;">Espaces</h3>
+                        <p style="opacity: 0.95; font-size: 14px; margin: 0; line-height: 1.6;">
+                            Répartition par type<br/>et disponibilité
+                        </p>
+                    </div>
+                    
+                    <!-- Card Réservations -->
+                    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 16px; padding: 35px; text-align: center; box-shadow: 0 8px 20px rgba(240,147,251,0.3);">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📅</div>
+                        <h3 style="font-size: 20px; margin: 0 0 12px 0; font-weight: 500;">Réservations</h3>
+                        <p style="opacity: 0.95; font-size: 14px; margin: 0; line-height: 1.6;">
+                            Top 5 espaces<br/>et revenus
+                        </p>
+                    </div>
+                    
+                    <!-- Card Satisfaction -->
+                    <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #2C3E50; border-radius: 16px; padding: 35px; text-align: center; box-shadow: 0 8px 20px rgba(252,182,159,0.3);">
+                        <div style="font-size: 48px; margin-bottom: 15px;">⭐</div>
+                        <h3 style="font-size: 20px; margin: 0 0 12px 0; font-weight: 500;">Satisfaction</h3>
+                        <p style="opacity: 0.85; font-size: 14px; margin: 0; line-height: 1.6;">
+                            Meilleurs espaces<br/>selon clients
+                        </p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px; padding: 30px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #667eea;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 32px;">💡</div>
+                        <div>
+                            <h4 style="margin: 0 0 8px 0; color: #2C3E50; font-size: 16px;">Astuce</h4>
+                            <p style="margin: 0; color: #666; font-size: 14px; line-height: 1.6;">
+                                Utilisez les filtres et regroupements pour affiner vos analyses. Basculez entre les vues graphiques et tableaux croisés dynamiques.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- Menu Principal Dashboard -->
+    <menuitem id="menu_main_dashboard"
+              name="📊 Dashboard"
+              parent="coworking_space.menu_coworking_space_root"
+              action="action_main_dashboard"
+              sequence="1"/>
+
+</odoo>

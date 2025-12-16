@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_coworking_space_tree" model="ir.ui.view">
+        <field name="name">coworking.space.tree</field>
+        <field name="model">coworking_space.space</field>
+        <field name="arch" type="xml">
+            <list decoration-success="availability_status=='available'" 
+                  decoration-warning="availability_status=='reserved'"
+                  decoration-danger="availability_status=='maintenance'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="space_type"/>
+                <field name="capacity"/>
+                <field name="availability_status" widget="badge"/>
+                <field name="hourly_rate"/>
+                <field name="daily_rate"/>
+                <field name="average_rating"/>
+                <field name="booking_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_coworking_space_form" model="ir.ui.view">
+        <field name="name">coworking.space.form</field>
+        <field name="model">coworking_space.space</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_set_available" string="Disponible" type="object" 
+                            invisible="availability_status == 'available'"
+                            class="btn-success"/>
+                    <button name="action_set_occupied" string="Occupé" type="object"
+                            invisible="availability_status == 'occupied'"
+                            class="btn-warning"/>
+                    <button name="action_set_reserved" string="Réservé" type="object"
+                            invisible="availability_status == 'reserved'"
+                            class="btn-info"/>
+                    <button name="action_set_maintenance" string="Maintenance" type="object"
+                            invisible="availability_status == 'maintenance'"
+                            class="btn-danger"/>
+                    <field name="availability_status" widget="statusbar" statusbar_visible="available,reserved,occupied,maintenance"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_bookings" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="booking_count" widget="statinfo" string="Réservations"/>
+                        </button>
+                        
+                        <button class="oe_stat_button" icon="fa-star">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="average_rating"/>/5</span>
+                                <span class="o_stat_text">Note moyenne</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-comments">
+                            <field name="feedback_count" widget="statinfo" string="Avis"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" string="Nom de l'espace"/>
+                        <h1>
+                            <field name="name" placeholder="ex: Bureau 101, Salle Meeting A..."/>
+                        </h1>
+                        <label for="code"/>
+                        <h3>
+                            <field name="code" placeholder="ex: BUR-101"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group string="Informations générales">
+                            <field name="space_type" widget="badge"/>
+                            <field name="capacity"/>
+                            <field name="surface_area"/>
+                            <field name="floor"/>
+                            <field name="is_available"/>
+                        </group>
+                        <group string="Tarification (€)">
+                            <field name="hourly_rate"/>
+                            <field name="daily_rate"/>
+                            <field name="monthly_rate"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Équipements" name="equipment">
+                            <group>
+                                <group string="Équipements de base">
+                                    <field name="has_wifi"/>
+                                    <field name="has_projector"/>
+                                    <field name="has_whiteboard"/>
+                                    <field name="has_tv"/>
+                                    <field name="has_air_conditioning"/>
+                                </group>
+                                <group string="Équipements additionnels">
+                                    <field name="equipment_ids" widget="many2many_tags" placeholder="Sélectionner des équipements..."/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Décrivez cet espace : ambiance, caractéristiques spéciales, points forts..."/>
+                        </page>
+                        <page string="Notes internes" name="notes">
+                            <field name="notes" placeholder="Notes internes (non visibles par les clients)..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_coworking_space_kanban" model="ir.ui.view">
+        <field name="name">coworking.space.kanban</field>
+        <field name="model">coworking_space.space</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="space_type"/>
+                <field name="capacity"/>
+                <field name="availability_status"/>
+                <field name="hourly_rate"/>
+                <field name="average_rating"/>
+                <field name="image_128"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('coworking_space.space', 'image_128', record.id.raw_value)" alt="Space"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div>
+                                    <field name="space_type"/>
+                                </div>
+                                <div>
+                                    Capacité: <field name="capacity"/> pers.
+                                </div>
+                                <div>
+                                    <field name="availability_status" widget="badge"/>
+                                </div>
+                                <div>
+                                    <field name="hourly_rate"/> €/h
+                                </div>
+                                <div>
+                                    Note: <field name="average_rating"/>/5
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_coworking_space_search" model="ir.ui.view">
+        <field name="name">coworking.space.search</field>
+        <field name="model">coworking_space.space</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="space_type"/>
+                <filter string="Disponible" name="available" domain="[('is_available', '=', True)]"/>
+                <filter string="Non disponible" name="not_available" domain="[('is_available', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Grouper par">
+                    <filter string="Type" name="group_type" context="{'group_by': 'space_type'}"/>
+                    <filter string="Disponibilité" name="group_available" context="{'group_by': 'is_available'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <menuitem id="menu_coworking_space_root" name="Coworking" sequence="10"/>
+    <menuitem id="menu_coworking_space" name="🏢Espaces" parent="menu_coworking_space_root" action="action_coworking_space" sequence="10"/>
+</odoo>

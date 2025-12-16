@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_access_control" model="ir.actions.act_window">
+        <field name="name">🔐Accès</field>
+        <field name="res_model">access_control.access</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>Gérez les accès aux espaces.</p>
+        </field>
+    </record>
+</odoo>

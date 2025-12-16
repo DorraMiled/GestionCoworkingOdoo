@@ -1,0 +1,11 @@
+id,name,is_company,supplier_rank,email,phone,mobile,street,city,zip,country_id,website,vat
+supplier_1,Bureautique Pro,TRUE,1,contact@bureautiquepro.tn,+21671234567,+21698234567,Avenue Habib Bourguiba 45,Tunis,1001,TN,www.bureautiquepro.tn,TN1234567A
+supplier_2,Tech Solutions TN,TRUE,1,info@techsolutions.tn,+21673345678,+21697345678,Rue du Lac Victoria 12,Les Berges du Lac,1053,TN,www.techsolutions.tn,TN2345678B
+supplier_3,Design Office,TRUE,1,contact@designoffice.tn,+21671456789,+21696456789,Avenue Mohamed V 78,Sfax,3000,TN,www.designoffice.tn,TN3456789C
+supplier_4,Office Supply Center,TRUE,1,sales@officesupply.tn,+21670567890,+21695567890,Route de Sousse Km 4,Monastir,5000,TN,www.officesupply.tn,TN4567890D
+supplier_5,CleanPro Services,TRUE,1,contact@cleanpro.tn,+21673678901,+21694678901,Rue Ibn Khaldoun 23,Tunis,1002,TN,www.cleanpro.tn,TN5678901E
+supplier_6,Électro-Maint,TRUE,1,service@electromaint.tn,+21671789012,+21693789012,Avenue de la Liberté 56,Ariana,2080,TN,www.electromaint.tn,TN6789012F
+supplier_7,Coffee & Snacks Distribution,TRUE,1,ventes@coffeedist.tn,+21670890123,+21692890123,Zone Industrielle Charguia,Tunis,2035,TN,www.coffeedist.tn,TN7890123G
+supplier_8,TunisieTelecom Business,TRUE,1,business@tunisietelecom.tn,+21673901234,+21691901234,Avenue Kheireddine Pacha 100,Tunis,1001,TN,www.tunisietelecom.tn,TN8901234H
+supplier_9,Mobilier Moderne,TRUE,1,info@mobiliermoderne.tn,+21671012345,+21690012345,Route de Gafsa 34,Sfax,3027,TN,www.mobiliermoderne.tn,TN9012345I
+supplier_10,Imprimerie Rapide,TRUE,1,contact@imprimerierapide.tn,+21673123456,+21689123456,Rue de Marseille 89,Tunis,1000,TN,www.imprimerierapide.tn,TN0123456J

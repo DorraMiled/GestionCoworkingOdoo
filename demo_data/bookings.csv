@@ -1,0 +1,42 @@
+partner_ref,space_ref,start_date,start_time,end_date,end_time,booking_type,product_ref,state,attendees_count,special_requests
+contact_11,space_1,2025-12-09,09:00,2025-12-09,17:00,hourly,,confirmed,3,Besoin d'un tableau blanc supplémentaire
+contact_12,space_5,2025-12-10,14:00,2025-12-10,16:00,hourly,prod_10,confirmed,8,Prévoir café et eau
+contact_13,space_9,2025-12-11,08:00,2025-12-11,12:00,hourly,,confirmed,1,
+contact_14,space_2,2025-12-12,10:00,2025-12-12,18:00,hourly,,confirmed,5,Accès parking souhaité
+contact_15,space_6,2025-12-13,09:00,2025-12-13,11:00,hourly,prod_10,confirmed,10,Test visioconférence avant réunion
+contact_16,space_10,2025-12-09,13:00,2025-12-09,17:00,hourly,,done,1,Excellente expérience
+contact_17,space_3,2025-12-08,14:00,2025-12-08,18:00,hourly,,done,1,Bureau très calme
+contact_18,space_7,2025-12-07,10:00,2025-12-07,12:00,hourly,prod_10,done,6,Parfait pour notre équipe
+contact_19,space_11,2025-12-06,08:00,2025-12-06,16:00,hourly,,done,2,
+contact_20,space_1,2025-12-05,15:00,2025-12-05,17:00,hourly,,done,4,Très satisfait du service
+contact_21,space_13,2025-12-15,09:00,2025-12-15,17:00,daily,prod_22,confirmed,45,Événement corporate - Besoin support technique
+contact_1,space_4,2025-12-01,08:00,2026-01-01,18:00,monthly,prod_2,confirmed,6,Abonnement bureau équipe
+contact_2,space_15,2025-12-01,08:00,2026-01-01,18:00,monthly,prod_3,confirmed,8,
+contact_3,space_11,2025-12-01,08:00,2026-01-01,20:00,monthly,prod_1,confirmed,1,Accès flexible
+contact_22,space_8,2025-12-16,14:00,2025-12-16,17:00,hourly,prod_14,confirmed,12,Réunion stratégique importante
+contact_23,space_19,2025-12-17,09:00,2025-12-17,17:00,daily,prod_27,confirmed,18,Formation équipe commerciale
+contact_24,space_12,2025-12-18,10:00,2025-12-18,12:00,hourly,,confirmed,1,
+contact_25,space_2,2025-12-19,08:00,2025-12-19,18:00,daily,prod_20,confirmed,4,Bureau pour journée travail intense
+contact_11,space_9,2025-12-20,09:00,2025-12-20,13:00,hourly,,draft,1,
+contact_12,space_6,2025-12-21,15:00,2025-12-21,17:00,hourly,prod_10,draft,8,
+contact_4,space_21,2025-12-01,08:00,2026-01-01,18:00,monthly,prod_4,confirmed,10,Pack Premium complet
+contact_5,space_25,2025-12-01,09:00,2026-01-01,19:00,monthly,prod_2,confirmed,4,Startup en croissance
+contact_13,space_10,2025-12-22,10:00,2025-12-22,14:00,hourly,,draft,1,
+contact_14,space_5,2025-12-23,13:00,2025-12-23,15:00,hourly,prod_10,draft,6,
+contact_15,space_14,2026-01-05,09:00,2026-01-05,17:00,daily,prod_23,draft,75,Grand événement networking
+contact_16,space_3,2025-12-04,09:00,2025-12-04,13:00,hourly,,done,1,
+contact_17,space_11,2025-12-03,14:00,2025-12-03,18:00,hourly,,done,2,
+contact_18,space_1,2025-12-02,10:00,2025-12-02,16:00,hourly,,done,3,Bureau confortable
+contact_19,space_7,2025-12-01,11:00,2025-12-01,13:00,hourly,prod_10,done,8,Salle bien équipée
+contact_20,space_9,2025-11-30,08:00,2025-11-30,12:00,hourly,,done,1,
+contact_21,space_2,2025-11-29,09:00,2025-11-29,17:00,hourly,,done,5,
+contact_22,space_12,2025-11-28,13:00,2025-11-28,17:00,hourly,,done,1,Zone calme appréciée
+contact_6,space_9,2025-12-01,08:00,2026-01-01,20:00,monthly,prod_1,confirmed,1,
+contact_7,space_10,2025-12-01,08:00,2026-01-01,20:00,monthly,prod_1,confirmed,1,
+contact_8,space_11,2025-12-01,09:00,2026-01-01,19:00,monthly,prod_1,confirmed,1,
+contact_23,space_22,2025-12-24,10:00,2025-12-24,15:00,hourly,prod_14,draft,10,Session brainstorming équipe
+contact_24,space_16,2025-12-25,14:00,2025-12-25,18:00,hourly,prod_21,draft,8,Atelier créatif design
+contact_25,space_19,2025-12-26,09:00,2025-12-26,17:00,daily,prod_27,draft,20,Workshop développement personnel
+contact_11,space_13,2026-01-10,09:00,2026-01-10,17:00,daily,prod_22,draft,50,Conférence annuelle
+contact_9,space_4,2025-12-01,08:00,2026-01-01,18:00,monthly,prod_3,confirmed,7,Bureau avec services
+contact_10,space_21,2025-12-01,09:00,2026-01-01,19:00,monthly,prod_4,confirmed,8,
